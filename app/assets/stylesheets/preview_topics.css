@@ -1,0 +1,13 @@
+.topic-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: var(--gap);
+}
+.topic-fields label { font: 750 1.25rem/1.3 var(--font-display); }
+.topic-fields textarea {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  resize: vertical;
+  font: 1rem/1.6 ui-monospace, monospace;
+}

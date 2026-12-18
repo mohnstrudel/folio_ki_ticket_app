@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title><%= content_for(:title) || t("application_name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="turbo-cache-control" content="no-cache">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="<%= t("application_name") %>">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <% theme = cookies[:theme] == "dark" ? "dark" : "light" %>
+  <body data-theme="<%= theme %>">
+    <% if user_signed_in? %>
+      <%= render "shared/header", theme: theme %>
+    <% end %>
+    <main class="<%= user_signed_in? ? "container workspace" : "session-page" %>">
+      <% if alert.present? %>
+        <p class="flash" role="alert"><%= alert %></p>
+      <% end %>
+      <% if notice.present? %>
+        <p class="flash" role="status"><%= notice %></p>
+      <% end %>
+      <%= yield %>
+      <%= render "shared/appearance", theme: theme unless user_signed_in? %>
+    </main>
+    <% if user_signed_in? %>
+      <footer class="container site-footer">
+        <%= render "shared/mascot", size: 30 %>
+        <%= t("application_name") %>
+      </footer>
+    <% end %>
+  </body>
+</html>

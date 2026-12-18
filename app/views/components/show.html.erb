@@ -1,0 +1,69 @@
+<% content_for :title, t(".title") %>
+<h1><%= t(".title") %></h1>
+<p><%= t(".preview") %></p>
+
+<div class="showcase">
+  <section class="card">
+    <h2><%= t(".visuals") %></h2>
+    <h3><%= t(".heading") %></h3>
+    <p><%= t(".body") %></p>
+    <ul class="swatches">
+      <% %w[canvas surface accent danger success].each do |color| %>
+        <li class="swatch-<%= color %>"><%= t(".colors.#{color}") %></li>
+      <% end %>
+    </ul>
+    <p><%= icon(:sun) %> <%= t(".light") %> · <%= icon(:moon) %> <%= t(".dark") %></p>
+  </section>
+
+  <section class="card" data-controller="dialog">
+    <h2><%= t(".controls") %></h2>
+    <div class="field-stack">
+      <label for="sample-subject"><%= t(".subject") %></label>
+      <input id="sample-subject" value="<%= t(".example_subject") %>">
+      <label for="sample-priority"><%= t(".priority") %></label>
+      <select id="sample-priority">
+        <option><%= t(".normal") %></option>
+        <option><%= t(".urgent") %></option>
+      </select>
+    </div>
+    <button type="button" aria-haspopup="dialog" data-dialog-target="trigger"
+            data-action="dialog#open"><%= t(".open_dialog") %></button>
+    <button type="button" disabled><%= t(".send") %></button>
+    <dialog class="card" aria-labelledby="sample-dialog-title" data-dialog-target="dialog"
+            data-action="close->dialog#restoreFocus">
+      <h2 id="sample-dialog-title"><%= t(".dialog_title") %></h2>
+      <p><%= t(".dialog_body") %></p>
+      <form method="dialog">
+        <button autofocus><%= t(".close") %></button>
+      </form>
+    </dialog>
+  </section>
+
+  <section class="card">
+    <h2><%= t(".conversation") %></h2>
+    <% %w[customer note draft].each do |kind| %>
+      <article class="example-message example-<%= kind %>">
+        <h3><%= t(".#{kind}.title") %></h3>
+        <p><%= t(".#{kind}.body") %></p>
+      </article>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <h2><%= t(".states") %></h2>
+    <ul class="record-list">
+      <% { loading: :default, empty: :empty, offline: :alert, error: :alert, saved: :success }.each do |state, expression| %>
+        <li class="example-state">
+          <%= render "shared/mascot", expression: expression, size: 44 %>
+          <div>
+            <strong><%= t(".#{state}.title") %></strong>
+            <div><%= t(".#{state}.body") %></div>
+            <% if state == :loading %>
+              <progress aria-label="<%= t(".loading.title") %>"></progress>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</div>

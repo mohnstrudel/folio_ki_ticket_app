@@ -1,0 +1,48 @@
+<% content_for :title, t(".title") %>
+<p class="preview-context"><%= t("dashboard.preview.sample") %></p>
+<h1><%= t(".title") %></h1>
+<nav class="period-picker" aria-label="<%= t(".period") %>">
+  <% %w[current previous].each do |period| %>
+    <%= link_to t(".#{period}"), preview_team_path(period: period), aria: { current: @period == period ? "page" : nil } %>
+  <% end %>
+</nav>
+<p>
+  <%= l(@month, format: :activity_month) %> · <%= Time.zone.tzinfo.name %>
+  <% if @period == "current" %> · <%= t(".partial") %><% end %>
+</p>
+<% if @people.empty? %>
+  <p class="card"><%= t(".empty") %></p>
+<% else %>
+  <% metrics = %i[total solved replies unique_replied] %>
+  <div class="card activity-scroll" tabindex="0" role="region" aria-label="<%= t(".report") %>">
+    <table class="activity-table">
+      <caption><%= t(".report") %></caption>
+      <thead>
+        <tr>
+          <th scope="col"><%= t(".person") %></th>
+          <% metrics.each do |metric| %>
+            <th scope="col"><%= t(".metrics.#{metric}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @people.each do |person| %>
+          <tr>
+            <th scope="row"><%= person[:name] %><small><%= person[:brand].name %></small></th>
+            <% metrics.each do |metric| %>
+              <td><%= person.fetch(metric) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row"><%= t(".sum") %></th>
+          <% metrics.each do |metric| %>
+            <td><%= @people.sum { |person| person.fetch(metric) } %></td>
+          <% end %>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+<% end %>

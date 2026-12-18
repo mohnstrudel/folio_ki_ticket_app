@@ -1,0 +1,17 @@
+<%= form_with url: brand_selection_path, method: :patch, class: "brand-selector" do |form| %>
+  <%= form.label :brand_id, t(".brand"), class: "visually-hidden" %>
+  <%= hidden_field_tag :return_to, "inbox" if controller_name == "preview_inbox" %>
+  <% if controller_name == "preview_team" %>
+    <%= hidden_field_tag :return_to, "team" %>
+    <%= hidden_field_tag :period, @period %>
+  <% end %>
+  <% options = [[t(".all_brands"), "all"]] + available_brands.map { |brand| [brand.name, brand.id] } %>
+  <% selection_expired = !all_brands? && current_brand.nil? %>
+  <% if selection_expired %>
+    <p role="alert"><%= t(".unavailable") %></p>
+  <% end %>
+  <%= form.select :brand_id, options,
+        { selected: all_brands? ? "all" : current_brand&.id, include_blank: selection_expired && t(".choose") },
+        required: selection_expired %>
+  <%= form.submit t(".switch") %>
+<% end %>

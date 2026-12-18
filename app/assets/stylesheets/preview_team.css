@@ -1,0 +1,22 @@
+.period-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.period-picker a {
+  padding: 10px 16px;
+  border-radius: var(--control-radius);
+  font-weight: 700;
+}
+.period-picker [aria-current] { background: var(--accent-soft); text-decoration: none; }
+.activity-scroll { overflow-x: auto; }
+.activity-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.activity-table caption, .activity-table th:first-child { text-align: left; }
+.activity-table caption { font: 700 1.25rem var(--font-display); margin-bottom: 12px; }
+.activity-table :is(th, td) { padding: 14px 10px; }
+.activity-table thead, .activity-table small { color: var(--muted); font-size: .9375rem; }
+.activity-table small { display: block; font-weight: 400; }
+.activity-table :is(tbody, tfoot) tr { border-top: 1px solid var(--rule); }
+.activity-table tfoot { background: var(--inset); font-weight: 700; }

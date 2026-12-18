@@ -1,0 +1,29 @@
+en:
+  preview_tickets:
+    show:
+      conversation: "Conversation"
+      actors:
+        agent: "Support agent"
+        ai: "AI assistant"
+      reply: "Public reply preview"
+      read_only: "Read-only sample. Sending is disabled."
+      send: "Send reply"
+      context: "Ticket details"
+      status: "Status"
+      statuses:
+        open: "Open"
+        on_hold: "On hold"
+        solved: "Solved"
+        pending: "Pending"
+      customer: "Customer"
+      brand: "Brand"
+      mailbox: "Mailbox"
+      updated: "Last updated"
+      reason: "Needs attention"
+      order: "Order"
+      order_status: "Order status"
+      order_statuses:
+        delivered: "Delivered"
+        in_production: "In production"
+        in_transit: "In transit"
+        awaiting_shipment: "Awaiting shipment"

@@ -1,0 +1,17 @@
+<div class="wordmark">
+  <%= render "shared/mascot", size: 60 %>
+  <%= t("application_name") %>
+</div>
+<div class="card session-card">
+  <h1><%= t(".sign_in") %></h1>
+
+  <%= form_with model: resource, as: resource_name, url: session_path(resource_name), class: "field-stack" do |form| %>
+    <%= form.label :email %>
+    <%= form.email_field :email, autocomplete: "username", required: true, autofocus: true %>
+
+    <%= form.label :password %>
+    <%= form.password_field :password, autocomplete: "current-password", required: true %>
+
+    <%= form.submit t(".sign_in") %>
+  <% end %>
+</div>

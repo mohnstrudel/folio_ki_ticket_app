@@ -1,0 +1,32 @@
+<% content_for :title, t("shared.header.inbox") %>
+<p class="preview-context"><%= t("dashboard.preview.sample") %></p>
+<h1><%= t("shared.header.inbox") %></h1>
+<% if @tickets.empty? %>
+  <div class="card greeting">
+    <%= render "shared/mascot", expression: :empty %>
+    <p><%= t(".empty") %></p>
+  </div>
+<% else %>
+  <ul class="card record-list inbox-list">
+    <% @tickets.each do |ticket| %>
+      <li>
+        <details>
+          <summary>
+            <span class="inbox-subject">
+              <strong><%= link_to ticket[:subject], preview_ticket_path(ticket[:id]), lang: ticket[:language] %></strong>
+              <span><%= ticket[:id] %> · <%= ticket[:customer] %> · <%= ticket[:brand].name %></span>
+            </span>
+            <span><%= t("dashboard.preview.reasons.#{ticket[:reason]}") %></span>
+            <time datetime="<%= ticket[:updated_at].iso8601 %>">
+              <% if ticket[:overdue] %>
+                <strong><%= t("dashboard.preview.overdue") %></strong>
+              <% end %>
+              <%= t("dashboard.preview.age", time: time_ago_in_words(ticket[:updated_at])) %>
+            </time>
+          </summary>
+          <p lang="<%= ticket[:language] %>"><%= ticket[:messages].last.fetch(:text) %></p>
+        </details>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

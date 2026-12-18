@@ -1,0 +1,128 @@
+handsomecake-goodies:
+  mailbox:
+    address: care@handsomecake.example.test
+    spend_cents: 1842
+    budget_cents: 6000
+    mode: shadow
+  tickets:
+    - id: HC-1042
+      customer: Lina Winter
+      subject: Beschädigte Sammelfigur
+      language: de
+      status: open
+      reason: escalation
+      overdue: true
+      age_minutes: 185
+      order: { number: "02847", item: Peach Garden, status: delivered }
+      messages:
+        - { actor: customer, text: "Meine Figur ist beschädigt angekommen. Könnt ihr helfen?" }
+        - { actor: agent, text: "Kannst du uns die Bestellnummer nennen?" }
+        - { actor: customer, text: "Ja, die Bestellung hat die Nummer 02847." }
+        - { actor: agent, text: "Danke! Bitte schick uns noch ein Foto der beschädigten Stelle." }
+        - { actor: customer, text: "Hier ist das Foto. Kann sich das bitte jemand ansehen?" }
+    - id: HC-1041
+      customer: June Abbott
+      subject: Next preorder installment
+      language: en
+      status: open
+      reason: payment_review
+      age_minutes: 37
+      order: { number: "2915", item: Blueberry Moon, status: in_production }
+      messages:
+        - { actor: customer, text: "When is the next installment due for my preorder?" }
+    - id: HC-1038
+      customer: Tim Corbin
+      subject: Warehouse pickup
+      language: en
+      status: on_hold
+      age_minutes: 352
+      order: { number: "2776", item: Spring Bear, status: in_transit }
+      messages:
+        - { actor: customer, text: "Has my bear reached the warehouse yet?" }
+        - { actor: agent, text: "We’re waiting for the warehouse to confirm receipt." }
+    - id: HC-1035
+      customer: Emma Birk
+      subject: Versandkosten nach Wien
+      language: de
+      status: solved
+      resolved_by: ai
+      dispatch_confirmed: true
+      age_minutes: 455
+      messages:
+        - { actor: customer, text: "Wo sehe ich die Versandkosten nach Wien?" }
+        - { actor: ai, text: "Die Versandkosten siehst du vor dem Bezahlen im Warenkorb." }
+  topic:
+    id: hc-preorder
+    title: Preorder shipment updates
+    internal_example: |-
+      **Sample case** — The shipment reached port.
+
+      Warehouse receipt and dispatch are still unconfirmed.
+    answer_example: |-
+      Your preorder has reached the port. We’re still waiting for the warehouse to confirm arrival.
+
+      **Dispatch date:** pending.
+    affected: 35
+    eligible: 26
+  team:
+    - name: Mara Klein
+      current: { total: 68, solved: 29, replies: 52, unique_replied: 37 }
+      previous: { total: 71, solved: 28, replies: 55, unique_replied: 40 }
+    - name: Noah Reed
+      current: { total: 42, solved: 19, replies: 31, unique_replied: 24 }
+      previous: { total: 48, solved: 21, replies: 35, unique_replied: 26 }
+spacy-noodles:
+  mailbox:
+    address: hello@spacy.example.test
+    spend_cents: 719
+    budget_cents: 3500
+    mode: shadow
+    outage: storemate
+  tickets:
+    - id: SN-2087
+      customer: Alex Finn
+      subject: Release date for the Stardust preorder
+      language: en
+      status: open
+      reason: integration_unavailable
+      age_minutes: 52
+      order: { number: "7372", item: Stardust, status: awaiting_shipment }
+      messages:
+        - { actor: customer, text: "My preorder has been released. Has it shipped yet?" }
+    - id: SN-2084
+      customer: Kim Sommer
+      subject: Fehlendes Ersatzteil
+      language: de
+      status: pending
+      age_minutes: 195
+      messages:
+        - { actor: customer, text: "Mir fehlt der Standfuß. Könnt ihr ihn nachsenden?" }
+        - { actor: agent, text: "Für welche Bestellnummer brauchst du das Ersatzteil?" }
+    - id: SN-2080
+      customer: Maya Cole
+      subject: Shipping estimate
+      language: en
+      status: solved
+      resolved_by: ai
+      dispatch_confirmed: true
+      age_minutes: 217
+      messages:
+        - { actor: customer, text: "Where can I see my estimated shipping cost?" }
+        - { actor: ai, text: "You can see the estimate at checkout before you pay." }
+  topic:
+    id: sn-warehouse
+    title: Warehouse availability
+    internal_example: |-
+      **Sample case** — Stock was received at the warehouse.
+
+      The reserved units are awaiting a final count.
+    answer_example: |-
+      The warehouse received the new stock. We’ll know how many units are available after the final count.
+
+      **Availability:** pending.
+    affected: 12
+    eligible: 8
+  team:
+    - name: Ada Pike
+      current: { total: 38, solved: 12, replies: 30, unique_replied: 23 }
+      previous: { total: 45, solved: 20, replies: 39, unique_replied: 27 }

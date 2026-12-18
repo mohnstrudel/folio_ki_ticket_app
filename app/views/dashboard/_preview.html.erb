@@ -1,0 +1,71 @@
+<% inbox = preview.inbox %>
+<% overdue = inbox.count { |ticket| ticket[:overdue] } %>
+<div class="preview-context">
+  <span><%= t("dashboard.show.title") %> / <%= t(".sample") %></span>
+  <span><%= t(".mode", mode: preview.mailboxes.map { |mailbox| t(".modes.#{mailbox.fetch(:mode)}") }.uniq.to_sentence) %></span>
+</div>
+<div class="greeting">
+  <%= render "shared/mascot", size: 84 %>
+  <div>
+    <h1><%= t(".greeting", name: current_user.name.split.first) %></h1>
+    <p><%= t(".summary", count: inbox.size) %></p>
+  </div>
+</div>
+<% preview.mailboxes.each do |mailbox| %>
+  <% if mailbox[:outage] %>
+    <p class="preview-outage"><%= t(".outage", brand: mailbox[:brand].name, service: t(".services.#{mailbox[:outage]}")) %></p>
+  <% end %>
+<% end %>
+<div class="dashboard-kpis">
+  <section class="card kpi">
+    <h2><%= link_to t(".needs_you"), preview_inbox_path %></h2>
+    <strong><%= inbox.size %></strong>
+    <span><%= t(".inbox") %></span>
+  </section>
+  <section class="card kpi">
+    <h2><%= t(".ai_solved") %></h2>
+    <strong><%= preview.ai_resolutions %></strong>
+    <span><%= t(".confirmed") %></span>
+  </section>
+  <section class="card kpi">
+    <h2><%= t(".ai_spend") %></h2>
+    <strong><%= number_to_currency(preview.spend_cents.to_d / 100) %></strong>
+    <span><%= t(".budget", value: number_to_currency(preview.budget_cents.to_d / 100)) %></span>
+  </section>
+  <section class="card kpi <%= "kpi-overdue" if overdue.positive? %>">
+    <h2><%= t(".overdue") %></h2>
+    <strong><%= overdue %></strong>
+    <span><%= t(".follow_ups") %></span>
+    <% if overdue.positive? %>
+      <%= render "shared/mascot", expression: :alert, size: 48 %>
+    <% end %>
+  </section>
+</div>
+<div class="dashboard-panels">
+  <section class="card">
+    <h2><%= t(".attention") %></h2>
+    <ul class="record-list">
+      <% inbox.each do |ticket| %>
+        <li>
+          <div class="preview-row">
+            <strong><%= link_to ticket[:subject], preview_ticket_path(ticket[:id]), lang: ticket[:language] %></strong>
+            <time datetime="<%= ticket[:updated_at].iso8601 %>"><%= t(".age", time: time_ago_in_words(ticket[:updated_at])) %></time>
+          </div>
+          <p><%= ticket[:customer] %> · <%= t(".reasons.#{ticket[:reason]}") %></p>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+  <section class="card">
+    <h2><%= t(".knowledge") %></h2>
+    <ul class="record-list">
+      <% preview.topics.each do |topic| %>
+        <li>
+          <strong><%= link_to topic[:title], preview_topic_path(topic[:id]) %></strong>
+          <p><%= topic[:brand].name %></p>
+          <p><%= t(".review", count: topic[:affected], eligible: topic[:eligible]) %></p>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</div>

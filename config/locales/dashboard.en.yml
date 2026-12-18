@@ -1,0 +1,35 @@
+en:
+  preview_inbox:
+    show:
+      empty: "No sample conversations need attention in this scope."
+  dashboard:
+    preview:
+      sample: "Fictional sample data"
+      mode: "AI mode · %{mode}"
+      modes:
+        shadow: "Shadow"
+      greeting: "Hello, %{name}!"
+      summary:
+        one: "One conversation needs your attention."
+        other: "%{count} conversations need your attention."
+      services:
+        storemate: "StoreMate"
+      outage: "%{brand} · %{service} unavailable in this sample"
+      needs_you: "Needs you"
+      inbox: "In the Inbox"
+      ai_solved: "Solved by AI"
+      confirmed: "Confirmed sample replies"
+      ai_spend: "AI spend"
+      budget: "Of %{value} budget"
+      overdue: "Overdue"
+      follow_ups: "Past review time"
+      attention: "Needs attention"
+      age: "%{time} ago"
+      reasons:
+        escalation: "Requested a person"
+        payment_review: "Payment review"
+        integration_unavailable: "StoreMate unavailable"
+      knowledge: "Knowledge opportunities"
+      review:
+        one: "One customer asked about this. %{eligible} ready for review."
+        other: "%{count} customers asked about this. %{eligible} ready for review."

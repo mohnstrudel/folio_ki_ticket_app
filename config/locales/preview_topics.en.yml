@@ -1,0 +1,8 @@
+en:
+  preview_topics:
+    index:
+      empty: "No sample topics are available in this scope."
+    show:
+      read_only: "Read-only Markdown preview. These examples cannot be published."
+      internal_example: "Internal handling instructions"
+      answer_example: "Customer-facing reference answer"

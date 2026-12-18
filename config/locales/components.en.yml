@@ -1,0 +1,53 @@
+en:
+  components:
+    show:
+      title: "Component showcase"
+      preview: "Development preview with fictional data. Use the appearance control to check both themes."
+      visuals: "Typography, colors and icons"
+      heading: "Where is my preorder?"
+      body: "Three customers asked about the same shipment today."
+      colors:
+        canvas: "Canvas"
+        surface: "Card"
+        accent: "Accent"
+        danger: "Error"
+        success: "Success"
+      light: "Light mode"
+      dark: "Dark mode"
+      controls: "Forms and actions"
+      subject: "Subject"
+      example_subject: "Preorder delivery"
+      priority: "Priority"
+      normal: "Normal"
+      urgent: "Urgent"
+      open_dialog: "Preview dialog"
+      send: "Send reply"
+      dialog_title: "Review reply"
+      dialog_body: "This preview keeps the reply on this page."
+      close: "Close preview"
+      conversation: "Conversation"
+      customer:
+        title: "Customer · Maya"
+        body: "Has my preorder shipped yet?"
+      note:
+        title: "Internal note"
+        body: "Check the warehouse receipt before giving a delivery estimate."
+      draft:
+        title: "Reply draft"
+        body: "Hi Maya, could you share your order number so I can check?"
+      states: "Status and feedback"
+      loading:
+        title: "Loading"
+        body: "Fetching the latest conversation."
+      empty:
+        title: "Inbox clear"
+        body: "No conversations need your attention."
+      offline:
+        title: "Offline"
+        body: "Reconnect to load new messages."
+      error:
+        title: "Save failed"
+        body: "Your changes are still here. Try saving again."
+      saved:
+        title: "Saved"
+        body: "Your draft is ready for review."

@@ -1,0 +1,35 @@
+<%# locals: (expression: :default, size: 48, label: nil) %>
+<svg xmlns="http://www.w3.org/2000/svg" class="mascot" width="<%= size %>" height="<%= size %>"
+     viewBox="0 0 96 96" focusable="false" stroke="#392942" stroke-width="3.5"
+     stroke-linejoin="round" stroke-linecap="round" fill="none"
+     <% if label.present? %>role="img" aria-label="<%= label %>"<% else %>aria-hidden="true"<% end %>>
+  <path fill="#4e6ff6" d="M22 65Q48 71 74 65L70 79Q48 88 26 79Z"/>
+  <circle cx="48" cy="83" r="9" fill="#ffca55"/>
+  <path d="M48 86v5m-2-6h4" stroke-width="2.5"/>
+  <path fill="#fff1d9" d="M10 38Q7 19 13 7Q18 2 34 17Q48 13 62 17Q78 2 83 7Q89 19 86 38C98 64 79 76 48 76S-2 64 10 38Z"/>
+  <path fill="#ffbf90" stroke="none" d="M12 37Q10 19 15 9Q18 6 33 19L40 17Q42 35 25 38Q17 40 12 37M55 17L63 19Q78 6 81 9Q86 18 84 36Q74 37 66 31Q59 27 55 17"/>
+  <path fill="#f58980" stroke="none" d="M17 29Q15 23 18 15L28 24ZM79 29Q81 23 78 15L68 24Z"/>
+  <path stroke="#ffac98" stroke-width="6" d="M19 54h6m46 0h6"/>
+  <g stroke-width="2.5">
+    <path d="M15 52 4 49m12 9L5 60m76-8 11-3m-12 9 11 2"/>
+    <path fill="#392942" d="M45 51h6l-3 3Z"/>
+  </g>
+  <% case expression %>
+  <% when :success %>
+    <path d="M27 46q5-10 10 0m22 0q5-10 10 0"/>
+    <path fill="#f58980" d="M41 57q7 2 14 0c-1 13-13 13-14 0Z" stroke-width="2.5"/>
+  <% when :empty %>
+    <path d="M26 44q6 7 12 0m20 0q6 7 12 0"/>
+    <ellipse cx="48" cy="60" rx="3" ry="4" fill="#392942"/>
+  <% else %>
+    <g fill="#392942" stroke="none">
+      <ellipse cx="32" cy="44" rx="3.8" ry="5.2"/>
+      <ellipse cx="64" cy="44" rx="3.8" ry="5.2"/>
+    </g>
+    <% if expression == :alert %>
+      <path d="M26 34q6 0 10-5m34 5q-6 0-10-5M43 62q5-6 10 0" stroke-width="3"/>
+    <% else %>
+      <path d="M48 54q-1 9-9 4m9-4q1 9 9 4" stroke-width="3"/>
+    <% end %>
+  <% end %>
+</svg>

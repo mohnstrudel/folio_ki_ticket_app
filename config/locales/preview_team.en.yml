@@ -1,0 +1,20 @@
+en:
+  date:
+    formats:
+      activity_month: "%B %Y"
+  preview_team:
+    show:
+      title: "Team activity"
+      period: "Report period"
+      current: "This month"
+      previous: "Last month"
+      partial: "Month to date"
+      empty: "No sample activity is visible for the brands you administer in this scope."
+      report: "Staff activity for brands you administer"
+      person: "Person"
+      metrics:
+        total: "Total activity"
+        solved: "Solved tickets"
+        replies: "Handled · replies sent"
+        unique_replied: "Unique tickets replied to"
+      sum: "Sum of individual counts"

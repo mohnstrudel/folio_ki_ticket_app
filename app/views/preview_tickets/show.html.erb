@@ -1,0 +1,52 @@
+<% content_for :title, @ticket[:subject] %>
+<div class="preview-context">
+  <%= link_to t("shared.header.inbox"), preview_inbox_path %>
+  <span><%= t("dashboard.preview.sample") %> · <%= @ticket[:id] %></span>
+</div>
+<h1 class="ticket-title" lang="<%= @ticket[:language] %>"><%= @ticket[:subject] %></h1>
+<div class="ticket-layout">
+  <section class="card">
+    <h2><%= t(".conversation") %></h2>
+    <ol class="ticket-timeline">
+      <% @ticket[:messages].each do |message| %>
+        <li class="<%= "outgoing" unless message[:actor] == "customer" %>">
+          <strong><%= message[:actor] == "customer" ? @ticket[:customer] : t(".actors.#{message[:actor]}") %></strong>
+          <p lang="<%= @ticket[:language] %>"><%= message[:text] %></p>
+        </li>
+      <% end %>
+    </ol>
+    <div class="field-stack ticket-composer">
+      <label for="sample-reply"><%= t(".reply") %></label>
+      <textarea id="sample-reply" rows="3" readonly aria-describedby="preview-limit"></textarea>
+      <small id="preview-limit"><%= t(".read_only") %></small>
+      <button type="button" disabled><%= t(".send") %></button>
+    </div>
+  </section>
+  <aside class="card ticket-context">
+    <details open>
+      <summary><%= t(".context") %></summary>
+      <dl>
+        <dt><%= t(".status") %></dt>
+        <dd><%= t(".statuses.#{@ticket[:status]}") %></dd>
+        <dt><%= t(".customer") %></dt>
+        <dd><%= @ticket[:customer] %></dd>
+        <dt><%= t(".brand") %></dt>
+        <dd><%= @ticket[:brand].name %></dd>
+        <dt><%= t(".mailbox") %></dt>
+        <dd><%= @ticket[:mailbox] %></dd>
+        <dt><%= t(".updated") %></dt>
+        <dd><time datetime="<%= @ticket[:updated_at].iso8601 %>"><%= business_time(@ticket[:updated_at]) %></time></dd>
+        <% if @ticket[:reason] %>
+          <dt><%= t(".reason") %></dt>
+          <dd><%= t("dashboard.preview.reasons.#{@ticket[:reason]}") %></dd>
+        <% end %>
+        <% if (order = @ticket[:order]) %>
+          <dt><%= t(".order") %></dt>
+          <dd>#<%= order[:number] %> · <%= order[:item] %></dd>
+          <dt><%= t(".order_status") %></dt>
+          <dd><%= t(".order_statuses.#{order[:status]}") %></dd>
+        <% end %>
+      </dl>
+    </details>
+  </aside>
+</div>

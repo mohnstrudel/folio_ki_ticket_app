@@ -1,0 +1,53 @@
+<h1><%= t(".title", brand: @brand.name) %></h1>
+<% roles = BrandMembership.roles.keys.map { |role| [t(".roles.#{role}"), role] } %>
+<ul class="card record-list">
+  <% @memberships.each do |membership| %>
+    <% account = membership.user %>
+    <li>
+      <strong><%= account.name %></strong> · <%= account.email %> · <%= t(account.active? ? ".active" : ".inactive") %>
+      <% if policy(membership).update? %>
+        <%= form_with url: brand_membership_path(@brand, membership), method: :patch do |form| %>
+          <%= form.label :role, t(".role"), for: dom_id(membership, :role) %>
+          <%= form.select :role, roles, { selected: membership.role }, id: dom_id(membership, :role) %>
+          <%= form.submit t(".save_role") %>
+        <% end %>
+        <% if policy(account).change_status? %>
+          <%= button_to t(account.active? ? ".deactivate" : ".activate"), status_brand_membership_path(@brand, membership),
+                method: :patch, params: { active: (!account.active?).to_s } %>
+        <% end %>
+        <% if policy(membership).destroy? %>
+          <%= button_to t(".remove"), brand_membership_path(@brand, membership), method: :delete %>
+        <% else %>
+          <p><%= t(".last_brand") %></p>
+        <% end %>
+      <% else %>
+        · <%= t(".roles.#{membership.role}") %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+<% if @available_users.any? %>
+  <h2><%= t(".add_existing") %></h2>
+  <%= form_with url: brand_memberships_path(@brand), class: "card field-stack" do |form| %>
+    <%= form.label :user_id, t(".account") %>
+    <%= form.select :user_id, @available_users.map { |user| ["#{user.name} (#{user.email})", user.id] }, { include_blank: true }, required: true %>
+    <%= form.label :role, t(".role"), for: "existing_role" %>
+    <%= form.select :role, roles, {}, id: "existing_role" %>
+    <%= form.submit t(".add_existing") %>
+  <% end %>
+<% end %>
+<h2><%= t(".create") %></h2>
+<%= form_with url: brand_memberships_path(@brand), class: "card field-stack" do |form| %>
+  <%= fields_for :user, User.new do |user| %>
+    <%= user.label :name %>
+    <%= user.text_field :name, required: true %>
+    <%= user.label :email %>
+    <%= user.email_field :email, required: true, autocomplete: "off" %>
+    <%= user.label :password, t(".password") %>
+    <%= user.password_field :password, required: true, minlength: User.password_length.min, maxlength: User.password_length.max, autocomplete: "new-password" %>
+  <% end %>
+  <%= form.label :role, t(".role") %>
+  <%= form.select :role, roles %>
+  <%= form.submit t(".create") %>
+<% end %>
+<%= link_to t("dashboard.show.title"), root_path %>

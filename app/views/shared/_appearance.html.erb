@@ -1,0 +1,5 @@
+<% target = theme == "dark" ? "light" : "dark" %>
+<%= button_to appearance_path, method: :patch, params: { theme: target }, class: "appearance-toggle" do %>
+  <%= icon(target == "dark" ? :moon : :sun) %>
+  <span class="<%= "visually-hidden" if user_signed_in? %>"><%= t(".#{target}") %></span>
+<% end %>

@@ -1,0 +1,15 @@
+<% content_for :title, @topic[:title] %>
+<div class="preview-context">
+  <%= link_to t("shared.header.knowledge"), preview_topics_path %>
+  <span><%= t("dashboard.preview.sample") %> · <%= @topic[:brand].name %></span>
+</div>
+<h1><%= @topic[:title] %></h1>
+<p id="topic-preview-limit"><%= t(".read_only") %></p>
+<div class="topic-fields">
+  <% %i[internal_example answer_example].each do |field| %>
+    <div class="card">
+      <label for="<%= field %>"><%= t(".#{field}") %></label>
+      <textarea id="<%= field %>" rows="9" readonly aria-describedby="topic-preview-limit"><%= @topic.fetch(field) %></textarea>
+    </div>
+  <% end %>
+</div>

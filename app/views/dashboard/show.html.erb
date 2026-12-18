@@ -1,0 +1,25 @@
+<% if @preview&.mailboxes&.any? %>
+  <%= render "preview", preview: @preview %>
+<% else %>
+  <div class="greeting">
+    <%= render "shared/mascot", size: 84 %>
+    <div>
+      <h1><%= t(".title") %></h1>
+      <%= current_user.name %>
+    </div>
+  </div>
+  <% if @brands.empty? %>
+    <p><%= t(".no_access") %></p>
+  <% else %>
+    <ul class="card record-list">
+      <% @brands.each do |brand| %>
+        <li>
+          <%= brand.name %>
+          <% if policy(brand).manage_staff? %>
+            <%= link_to t(".manage_staff", brand: brand.name), brand_memberships_path(brand) %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

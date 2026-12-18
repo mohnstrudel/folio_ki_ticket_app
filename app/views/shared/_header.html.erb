@@ -1,0 +1,53 @@
+<header class="site-header" data-controller="navigation" data-action="keydown.esc->navigation#close">
+  <div class="container header-content">
+    <%= link_to root_path, class: "wordmark" do %>
+      <%= render "shared/mascot" %>
+      <%= t("application_name") %>
+    <% end %>
+    <button class="navigation-toggle" type="button" aria-controls="staff-navigation"
+            aria-expanded="false" data-navigation-target="toggle" data-action="navigation#toggle">
+      <%= t(".menu") %>
+    </button>
+    <div id="staff-navigation" class="navigation-content">
+      <nav class="primary-nav" aria-label="<%= t(".primary") %>">
+        <%= link_to t("dashboard.show.title"), root_path, aria: { current: current_page?(root_path) ? "page" : nil } %>
+        <% if Rails.env.development? || Rails.env.test? %>
+          <%= link_to t(".inbox"), preview_inbox_path, aria: { current: current_page?(preview_inbox_path) ? "page" : nil } %>
+        <% else %>
+          <span aria-disabled="true" title="<%= t(".unavailable") %>"><%= t(".inbox") %></span>
+        <% end %>
+        <% %i[my_tickets all_tickets].each do |section| %>
+          <span aria-disabled="true" title="<%= t(".unavailable") %>"><%= t(".#{section}") %></span>
+        <% end %>
+        <% if Rails.env.development? || Rails.env.test? %>
+          <%= link_to t(".knowledge"), preview_topics_path, aria: { current: controller_name == "preview_topics" ? "page" : nil } %>
+          <%= link_to t(".team"), preview_team_path, aria: { current: controller_name == "preview_team" ? "page" : nil } %>
+        <% else %>
+          <span aria-disabled="true" title="<%= t(".unavailable") %>"><%= t(".knowledge") %></span>
+          <span aria-disabled="true" title="<%= t(".unavailable") %>"><%= t(".team") %></span>
+        <% end %>
+      </nav>
+      <%= render "shared/brand_selector" %>
+      <% managed = visible_brands.select { |brand| policy(brand).manage_staff? } %>
+      <% if managed.any? %>
+        <details class="administration">
+          <summary><%= t(".administration") %></summary>
+          <div class="administration-links card">
+            <% if Rails.env.development? || Rails.env.test? %>
+              <%= link_to t("components.show.title"), components_path,
+                    aria: { current: current_page?(components_path) ? "page" : nil } %>
+            <% end %>
+            <% managed.each do |brand| %>
+              <% path = brand_memberships_path(brand) %>
+              <%= link_to t("dashboard.show.manage_staff", brand: brand.name), path,
+                    aria: { current: current_page?(path) ? "page" : nil } %>
+            <% end %>
+          </div>
+        </details>
+      <% end %>
+      <%= render "shared/appearance", theme: theme %>
+      <%= button_to t("dashboard.show.sign_out"), destroy_user_session_path,
+            method: :delete, class: "sign-out", title: current_user.name %>
+    </div>
+  </div>
+</header>

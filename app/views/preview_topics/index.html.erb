@@ -1,0 +1,15 @@
+<% content_for :title, t("shared.header.knowledge") %>
+<p class="preview-context"><%= t("dashboard.preview.sample") %></p>
+<h1><%= t("shared.header.knowledge") %></h1>
+<% if @topics.empty? %>
+  <p><%= t(".empty") %></p>
+<% else %>
+  <ul class="card record-list">
+    <% @topics.each do |topic| %>
+      <li>
+        <%= link_to topic[:title], preview_topic_path(topic[:id]) %>
+        <p><%= topic[:brand].name %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
